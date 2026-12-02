@@ -41,6 +41,9 @@ namespace BancoLosPatitos.UI.Controllers
 
         public ActionResult ListarCajas(int idComercio)
         {
+            // Muestra la confirmación que deja Registrar o Editar al redirigir aquí.
+            ViewBag.Mensaje = TempData["Mensaje"];
+
             try
             {
                 ComercioDto comercio = _obtenerComercio.BuscarPorId(idComercio);
@@ -94,6 +97,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _registrarCaja.Registrar(caja);
+                TempData["Mensaje"] = "Se registró la caja " + caja.Nombre.Trim() + ".";
 
                 return RedirectToAction("ListarCajas", new { idComercio = caja.IdComercio });
             }
@@ -144,6 +148,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _editarCaja.Editar(caja);
+                TempData["Mensaje"] = "Se actualizó la caja " + caja.Nombre.Trim() + ".";
 
                 return RedirectToAction("ListarCajas", new { idComercio = caja.IdComercio });
             }

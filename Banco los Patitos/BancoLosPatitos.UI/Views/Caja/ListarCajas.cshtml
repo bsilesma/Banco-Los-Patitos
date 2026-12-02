@@ -8,6 +8,13 @@
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger">
@@ -76,7 +83,7 @@
                             "EditarCaja",
                             "Caja",
                             new { id = item.IdCaja },
-                            new { @class = "btn btn-warning btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
 
                         @Html.ActionLink(
@@ -84,7 +91,7 @@
                             "ListarSinpePorCaja",
                             "Sinpe",
                             new { id = item.IdCaja },
-                            new { @class = "btn btn-info btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
                     </td>
                 </tr>

@@ -6,6 +6,13 @@
 
 <h2>Comercios</h2>
 
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger">
@@ -27,7 +34,7 @@
         "ListarConfiguraciones",
         "Configuracion",
         null,
-        new { @class = "btn btn-info btn-sm" }
+        new { @class = "btn btn-outline-primary btn-sm" }
     )
 </div>
 
@@ -78,7 +85,7 @@
                             "EditarComercio",
                             "Comercio",
                             new { id = item.IdComercio },
-                            new { @class = "btn btn-warning btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
 
                         @Html.ActionLink(
@@ -86,7 +93,7 @@
                             "DetallesComercio",
                             "Comercio",
                             new { id = item.IdComercio },
-                            new { @class = "btn btn-info btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
 
                         @Html.ActionLink(
@@ -94,7 +101,7 @@
                             "ListarCajas",
                             "Caja",
                             new { idComercio = item.IdComercio },
-                            new { @class = "btn btn-success btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
 
                         @Html.ActionLink(
@@ -102,7 +109,7 @@
                             "ListarUsuarios",
                             "Usuario",
                             new { idComercio = item.IdComercio },
-                            new { @class = "btn btn-dark btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
                     </td>
                 </tr>

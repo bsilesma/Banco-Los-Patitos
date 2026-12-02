@@ -11,7 +11,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Bitacora.ObtenerEvento
         {
             using (var contexto = new BancoLosPatitosContext())
             {
-                return contexto.BitacoraEventos
+                EventoRegistradoDto evento = contexto.BitacoraEventos
                     .Where(x => x.IdEvento == idEvento)
                     .Select(x => new EventoRegistradoDto
                     {
@@ -25,6 +25,14 @@ namespace BancoLosPatitos.LogicaDeNegocio.Bitacora.ObtenerEvento
                         DatosPosteriores = x.DatosPosteriores
                     })
                     .FirstOrDefault();
+
+                // Se formatea en memoria porque EF no puede traducir esta conversión a SQL.
+                if (evento != null)
+                {
+                    FormateadorDeDatosDeEvento.Formatear(evento);
+                }
+
+                return evento;
             }
         }
     }

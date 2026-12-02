@@ -21,7 +21,7 @@ namespace BancoLosPatitos.Abstracciones.ModelosParaUI
         {
             get
             {
-                return Monto.HasValue ? Monto.Value.ToString("N2") : string.Empty;
+                return Monto.HasValue ? "₡" + Monto.Value.ToString("N2") : string.Empty;
             }
         }
 

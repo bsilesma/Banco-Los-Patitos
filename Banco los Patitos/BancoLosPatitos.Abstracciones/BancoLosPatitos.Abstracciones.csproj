@@ -80,6 +80,7 @@
     <Compile Include="LogicaDeNegocio\Usuarios\ObtenerUsuario\IObtenerUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\RegistrarUsuario\IRegistrarUsuarioLN.cs" />
     <Compile Include="ModelosParaUI\CajaDto.cs" />
+    <Compile Include="ModelosParaUI\CampoDeEventoDto.cs" />
     <Compile Include="ModelosParaUI\ComercioDto.cs" />
     <Compile Include="ModelosParaUI\ConfiguracionDto.cs" />
     <Compile Include="ModelosParaUI\EventoBitacoraDto.cs" />

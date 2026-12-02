@@ -37,7 +37,10 @@
 
     <div class="mb-3">
         @Html.LabelFor(model => model.Monto, "Monto", new { @class = "form-label" })
-        @Html.TextBoxFor(model => model.Monto, new { @class = "form-control", placeholder = "Ej.: 4500,50", data_validar = "monto" })
+        <div class="input-group campo-con-simbolo">
+            <span class="input-group-text">₡</span>
+            @Html.TextBoxFor(model => model.Monto, new { @class = "form-control", placeholder = "Ej.: 4500,50", data_validar = "monto" })
+        </div>
     </div>
 
     <div class="mb-3">

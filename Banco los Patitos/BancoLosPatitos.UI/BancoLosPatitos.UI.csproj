@@ -196,6 +196,8 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Bitacora\DetallesEvento.cshtml" />
     <Content Include="Views\Bitacora\ListarEventos.cshtml" />
+    <Content Include="Views\Bitacora\_DatosDelEvento.cshtml" />
+    <Content Include="Views\Bitacora\_ModalDelEvento.cshtml" />
     <Content Include="Views\Caja\EditarCaja.cshtml" />
     <Content Include="Views\Caja\ListarCajas.cshtml" />
     <Content Include="Views\Caja\RegistrarCaja.cshtml" />

@@ -1,0 +1,104 @@
+﻿@using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento
+@model BancoLosPatitos.Abstracciones.ModelosParaUI.EventoRegistradoDto
+
+@{
+    string claseDelTipo;
+
+    switch (Model.TipoDeEvento)
+    {
+        case TiposDeEvento.Registrar:
+            claseDelTipo = "bg-success";
+            break;
+        case TiposDeEvento.Editar:
+            claseDelTipo = "bg-warning text-dark";
+            break;
+        default:
+            claseDelTipo = "bg-danger";
+            break;
+    }
+}
+
+<div class="row g-3 pb-3 mb-3 border-bottom">
+    <div class="col-sm-4">
+        <div class="small text-muted">Tabla</div>
+        <div>@Model.TablaDeEvento</div>
+    </div>
+    <div class="col-sm-4">
+        <div class="small text-muted">Tipo</div>
+        <span class="badge @claseDelTipo">@Model.TipoDeEvento</span>
+    </div>
+    <div class="col-sm-4">
+        <div class="small text-muted">Fecha</div>
+        <div>@Model.FechaDeEvento.ToString("dd/MM/yyyy hh:mm:ss tt")</div>
+    </div>
+</div>
+
+<div class="pb-3 mb-3 border-bottom">
+    <div class="small text-muted">Descripción</div>
+    <div>@Model.DescripcionDeEvento</div>
+</div>
+
+@if (Model.TieneStackTrace)
+{
+    <div class="small text-muted mb-1">StackTrace</div>
+    <pre class="border rounded p-2 bg-light small mb-3" style="max-height: 250px; overflow: auto; white-space: pre-wrap;">@Model.StackTrace</pre>
+}
+
+@if (!Model.TieneDatos)
+{
+    if (!Model.EsError)
+    {
+        <p class="text-muted mb-0">Este evento no tiene datos registrados.</p>
+    }
+}
+else if (!Model.DatosLegibles)
+{
+    <div class="alert alert-warning small">
+        Los datos de este evento no tienen el formato esperado y se muestran tal como se guardaron.
+    </div>
+
+    if (Model.TieneDatosAnteriores)
+    {
+        <div class="small text-muted mb-1">Datos anteriores</div>
+        <pre class="border rounded p-2 bg-light small" style="white-space: pre-wrap;">@Model.DatosAnteriores</pre>
+    }
+
+    if (Model.TieneDatosPosteriores)
+    {
+        <div class="small text-muted mb-1">Datos posteriores</div>
+        <pre class="border rounded p-2 bg-light small" style="white-space: pre-wrap;">@Model.DatosPosteriores</pre>
+    }
+}
+else
+{
+    <table class="table table-sm align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Campo</th>
+                <th class="text-end">@Model.TituloDeDatosAnteriores</th>
+                @if (Model.TieneDatosPosteriores)
+                {
+                    <th class="text-end">Después</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var campo in Model.Campos)
+            {
+                <tr class="@(campo.Cambio ? "table-info" : null)">
+                    <td>@campo.NombreDelCampo</td>
+                    <td class="text-end @(campo.Cambio ? "text-muted" : null)">@campo.ValorAnterior</td>
+                    @if (Model.TieneDatosPosteriores)
+                    {
+                        <td class="text-end @(campo.Cambio ? "fw-semibold" : null)">@campo.ValorPosterior</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    if (Model.TieneCambios)
+    {
+        <p class="small text-muted mt-2 mb-0">Las filas resaltadas son los campos que cambiaron.</p>
+    }
+}

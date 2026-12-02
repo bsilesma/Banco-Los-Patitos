@@ -110,7 +110,9 @@
     function crearAyuda(control) {
         var ayuda = document.createElement('small');
         ayuda.className = 'ayuda-campo';
-        control.parentNode.appendChild(ayuda);
+        // Si el campo tiene un símbolo al lado (₡), la ayuda va debajo del grupo y no dentro de él.
+        var grupo = control.closest('.input-group');
+        (grupo ? grupo.parentNode : control.parentNode).appendChild(ayuda);
         return ayuda;
     }
 

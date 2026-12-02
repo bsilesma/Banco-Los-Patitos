@@ -8,6 +8,13 @@
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger">
@@ -91,7 +98,7 @@
                             "EditarUsuario",
                             "Usuario",
                             new { id = item.IdUsuario },
-                            new { @class = "btn btn-warning btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
                     </td>
                 </tr>

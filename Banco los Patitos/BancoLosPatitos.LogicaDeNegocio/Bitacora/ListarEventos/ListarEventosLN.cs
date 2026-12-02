@@ -39,6 +39,12 @@ namespace BancoLosPatitos.LogicaDeNegocio.Bitacora.ListarEventos
                     })
                     .ToList();
 
+                // Se formatea en memoria porque EF no puede traducir esta conversión a SQL.
+                foreach (EventoRegistradoDto evento in eventos)
+                {
+                    FormateadorDeDatosDeEvento.Formatear(evento);
+                }
+
                 return new PaginaDeEventosDto
                 {
                     Eventos = eventos,

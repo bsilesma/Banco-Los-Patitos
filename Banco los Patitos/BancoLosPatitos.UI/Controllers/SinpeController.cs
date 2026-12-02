@@ -37,7 +37,7 @@ namespace BancoLosPatitos.UI.Controllers
 
         public ActionResult ListarSinpePorCaja(int id)
         {
-            // Los mensajes vienen de SincronizarSinpe, que redirige a esta vista.
+            // Los mensajes vienen de RegistrarSinpe y SincronizarSinpe, que redirigen a esta vista.
             ViewBag.Mensaje = TempData["Mensaje"];
             ViewBag.Error = TempData["Error"];
 
@@ -76,6 +76,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 int idCaja = _registrarSinpe.Registrar(sinpe);
+                TempData["Mensaje"] = "Se registró el SINPE correctamente.";
 
                 return RedirectToAction("ListarSinpePorCaja", new { id = idCaja });
             }

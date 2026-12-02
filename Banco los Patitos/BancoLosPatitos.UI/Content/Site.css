@@ -70,7 +70,8 @@ h2 {
 .pato .pico { fill: var(--naranja-pico); }
 .pato .ojo { fill: var(--azul-banco); }
 
-/* Botones: amarillo para la acción principal y Editar; Detalles y Cancelar en tonos de azul. */
+/* Botones: amarillo solo para la acción principal; azul con borde para las acciones de cada fila
+   y la navegación; verde para Sincronizar y rojo para errores. */
 .btn-primary {
     --bs-btn-color: var(--azul-banco);
     --bs-btn-bg: var(--amarillo-pato);
@@ -91,6 +92,17 @@ h2 {
     --bs-btn-hover-color: #FFFFFF;
     --bs-btn-hover-bg: var(--azul-banco-hover);
     --bs-btn-hover-border-color: var(--azul-banco-hover);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--azul-banco);
+    --bs-btn-border-color: var(--azul-banco);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--azul-banco);
+    --bs-btn-hover-border-color: var(--azul-banco);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--azul-banco-hover);
+    --bs-btn-active-border-color: var(--azul-banco-hover);
 }
 
 .btn-secondary {
@@ -140,6 +152,11 @@ h2 {
     background: var(--verde-ok) !important;
 }
 
+/* Campo con símbolo al lado (₡): mismo ancho máximo que los demás campos. */
+.campo-con-simbolo {
+    max-width: 420px;
+}
+
 /* Formularios como tarjetas */
 .body-content form {
     background: var(--tarjeta);
@@ -187,6 +204,15 @@ textarea {
     border: 1px solid #F1C2BE;
     border-left: 5px solid var(--rojo-error);
     color: var(--rojo-error);
+    max-width: 640px;
+}
+
+/* Página de error con el mismo estilo de tarjeta que las tablas y formularios. */
+.tarjeta-error {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 32px;
     max-width: 640px;
 }
 

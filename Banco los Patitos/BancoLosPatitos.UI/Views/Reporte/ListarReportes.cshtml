@@ -40,6 +40,7 @@
                 <th>Cantidad de cajas</th>
                 <th>Monto recaudado</th>
                 <th>Cantidad de SINPES</th>
+                <th>Comisión (%)</th>
                 <th>Monto total de comisión</th>
                 <th>Fecha del reporte</th>
             </tr>
@@ -48,7 +49,7 @@
             @if (Model.Count == 0)
             {
                 <tr>
-                    <td colspan="6" class="text-center">No hay reportes generados.</td>
+                    <td colspan="7" class="text-center">No hay reportes generados.</td>
                 </tr>
             }
 
@@ -59,6 +60,7 @@
                     <td class="text-end">@item.CantidadDeCajas</td>
                     <td class="text-end">@item.MontoTotalRecaudadoTexto</td>
                     <td class="text-end">@item.CantidadDeSINPES</td>
+                    <td class="text-end">@item.PorcentajeDeComisionTexto</td>
                     <td class="text-end">@item.MontoTotalComisionTexto</td>
                     <td>@item.FechaDelReporte.ToString("dd/MM/yyyy hh:mm tt")</td>
                 </tr>

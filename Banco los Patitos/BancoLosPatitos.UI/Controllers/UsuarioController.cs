@@ -41,6 +41,9 @@ namespace BancoLosPatitos.UI.Controllers
 
         public ActionResult ListarUsuarios(int idComercio)
         {
+            // Muestra la confirmación que deja Registrar o Editar al redirigir aquí.
+            ViewBag.Mensaje = TempData["Mensaje"];
+
             try
             {
                 ComercioDto comercio = _obtenerComercio.BuscarPorId(idComercio);
@@ -94,6 +97,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _registrarUsuario.Registrar(usuario);
+                TempData["Mensaje"] = "Se registró el usuario " + usuario.Nombres.Trim() + " " + usuario.PrimerApellido.Trim() + ".";
 
                 return RedirectToAction("ListarUsuarios", new { idComercio = usuario.IdComercio });
             }
@@ -145,6 +149,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _editarUsuario.Editar(usuario);
+                TempData["Mensaje"] = "Se actualizó el usuario " + usuario.Nombres.Trim() + " " + usuario.PrimerApellido.Trim() + ".";
 
                 return RedirectToAction("ListarUsuarios", new { idComercio = usuario.IdComercio });
             }

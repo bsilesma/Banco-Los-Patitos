@@ -15,12 +15,28 @@ namespace BancoLosPatitos.Abstracciones.ModelosParaUI
 
         public string MontoTotalRecaudadoTexto
         {
-            get { return MontoTotalRecaudado.ToString("N2"); }
+            get { return "₡" + MontoTotalRecaudado.ToString("N2"); }
         }
 
         public string MontoTotalComisionTexto
         {
-            get { return MontoTotalComision.ToString("N2"); }
+            get { return "₡" + MontoTotalComision.ToString("N2"); }
+        }
+
+        // Se obtiene de los montos del reporte, así muestra el porcentaje que se cobró al generarlo.
+        public string PorcentajeDeComisionTexto
+        {
+            get
+            {
+                if (MontoTotalRecaudado == 0)
+                {
+                    return "—";
+                }
+
+                decimal porcentaje = Math.Round(MontoTotalComision / MontoTotalRecaudado * 100, MidpointRounding.AwayFromZero);
+
+                return porcentaje.ToString("0") + " %";
+            }
         }
     }
 }

@@ -6,6 +6,13 @@
 
 <h2>Configuraciones de comercio</h2>
 
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger">
@@ -85,7 +92,7 @@
                             "EditarConfiguracion",
                             "Configuracion",
                             new { id = item.IdConfiguracion },
-                            new { @class = "btn btn-warning btn-sm" }
+                            new { @class = "btn btn-outline-primary btn-sm" }
                         )
                     </td>
                 </tr>

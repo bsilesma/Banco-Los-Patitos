@@ -37,6 +37,9 @@ namespace BancoLosPatitos.UI.Controllers
 
         public ActionResult ListarComercios()
         {
+            // Muestra la confirmación que deja Registrar o Editar al redirigir aquí.
+            ViewBag.Mensaje = TempData["Mensaje"];
+
             try
             {
                 List<ComercioDto> laListaDeComercios = _listarComercios.Obtener();
@@ -86,6 +89,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _registrarComercio.Registrar(comercio);
+                TempData["Mensaje"] = "Se registró el comercio " + comercio.Nombre.Trim() + ".";
 
                 return RedirectToAction("ListarComercios");
             }
@@ -133,6 +137,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _editarComercio.Editar(comercio);
+                TempData["Mensaje"] = "Se actualizó el comercio " + comercio.Nombre.Trim() + ".";
 
                 return RedirectToAction("ListarComercios");
             }

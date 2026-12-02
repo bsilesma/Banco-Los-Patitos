@@ -54,6 +54,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bitacora\FormateadorDeDatosDeEvento.cs" />
     <Compile Include="Bitacora\ListarEventos\ListarEventosLN.cs" />
     <Compile Include="Bitacora\ObtenerEvento\ObtenerEventoLN.cs" />
     <Compile Include="Bitacora\RegistrarEvento\RegistrarEventoLN.cs" />

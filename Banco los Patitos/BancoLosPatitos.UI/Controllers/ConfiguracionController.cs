@@ -41,6 +41,9 @@ namespace BancoLosPatitos.UI.Controllers
 
         public ActionResult ListarConfiguraciones()
         {
+            // Muestra la confirmación que deja Registrar o Editar al redirigir aquí.
+            ViewBag.Mensaje = TempData["Mensaje"];
+
             try
             {
                 List<ConfiguracionDto> laListaDeConfiguraciones = _listarConfiguraciones.Obtener();
@@ -80,6 +83,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _registrarConfiguracion.Registrar(configuracion);
+                TempData["Mensaje"] = "Se registró la configuración del comercio.";
 
                 return RedirectToAction("ListarConfiguraciones");
             }
@@ -129,6 +133,7 @@ namespace BancoLosPatitos.UI.Controllers
             try
             {
                 _editarConfiguracion.Editar(configuracion);
+                TempData["Mensaje"] = "Se actualizó la configuración del comercio.";
 
                 return RedirectToAction("ListarConfiguraciones");
             }
