@@ -1,3 +1,4 @@
+using BancoLosPatitos.UI.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,7 @@ namespace BancoLosPatitos.UI
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+            InicializadorDeRoles.CrearRoles();
         }
     }
 }

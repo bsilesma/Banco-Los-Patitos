@@ -17,6 +17,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.EditarUsuario
             ValidadorDeUsuario.ValidarEdicion(usuario);
 
             string identificacion = usuario.Identificacion.Trim();
+            string correo = usuario.CorreoElectronico.Trim();
 
             using (var contexto = new BancoLosPatitosContext())
             using (var transaccion = contexto.Database.BeginTransaction())
@@ -40,13 +41,22 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.EditarUsuario
                         throw new ReglaDeNegocioException("Ya existe otro usuario registrado con la identificación " + identificacion + ".");
                     }
 
-                    Usuario anterior = Copiar(existente);
+                    // El correo es único porque el registro de cuentas de cajero busca al usuario por su correo.
+                    bool correoRepetido = contexto.Usuarios
+                        .Any(x => x.CorreoElectronico == correo && x.IdUsuario != usuario.IdUsuario);
+
+                    if (correoRepetido)
+                    {
+                        throw new ReglaDeNegocioException("Ya existe otro usuario registrado con el correo " + correo + ".");
+                    }
+
+                    Usuario anterior = CopiadorDeUsuario.Copiar(existente);
 
                     existente.Nombres = usuario.Nombres.Trim();
                     existente.PrimerApellido = usuario.PrimerApellido.Trim();
                     existente.SegundoApellido = usuario.SegundoApellido.Trim();
                     existente.Identificacion = identificacion;
-                    existente.CorreoElectronico = usuario.CorreoElectronico.Trim();
+                    existente.CorreoElectronico = correo;
                     existente.Estado = usuario.Estado;
                     existente.FechaDeModificacion = DateTime.Now;
 
@@ -70,25 +80,6 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.EditarUsuario
                     throw;
                 }
             }
-        }
-
-        // Copia los valores antes de modificarlos, porque la entidad original cambia al editar.
-        private static Usuario Copiar(Usuario usuario)
-        {
-            return new Usuario
-            {
-                IdUsuario = usuario.IdUsuario,
-                IdComercio = usuario.IdComercio,
-                IdNetUser = usuario.IdNetUser,
-                Nombres = usuario.Nombres,
-                PrimerApellido = usuario.PrimerApellido,
-                SegundoApellido = usuario.SegundoApellido,
-                Identificacion = usuario.Identificacion,
-                CorreoElectronico = usuario.CorreoElectronico,
-                FechaDeRegistro = usuario.FechaDeRegistro,
-                FechaDeModificacion = usuario.FechaDeModificacion,
-                Estado = usuario.Estado
-            };
         }
     }
 }

@@ -1,0 +1,58 @@
+﻿@using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas
+@model BancoLosPatitos.Abstracciones.ModelosParaUI.RegistroDeCuentaDto
+
+@{
+    ViewBag.Title = "Registrarse";
+
+    var roles = new List<SelectListItem>
+    {
+        new SelectListItem { Text = RolesDelSistema.Administrador, Value = RolesDelSistema.Administrador },
+        new SelectListItem { Text = RolesDelSistema.Cajero, Value = RolesDelSistema.Cajero }
+    };
+}
+
+<h2>Registrarse</h2>
+
+<p>Cree su cuenta con su correo, una contraseña y el rol que le corresponde.</p>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm(
+    "Registrar",
+    "Cuenta",
+    FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.CorreoElectronico, "Correo electrónico", new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.CorreoElectronico, new { @class = "form-control", maxlength = "200", autocomplete = "username", data_validar = "correo" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Contrasena, "Contraseña", new { @class = "form-label" })
+        @Html.PasswordFor(model => model.Contrasena, new { @class = "form-control", autocomplete = "new-password", data_validar = "texto" })
+        <div class="form-text">Mínimo 6 caracteres.</div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Rol, "Rol", new { @class = "form-label" })
+        @Html.DropDownListFor(model => model.Rol, roles, "Seleccione un rol", new { @class = "form-select", data_validar = "seleccion" })
+        <div class="form-text">Si es cajero, el administrador debe haber registrado antes su correo en el módulo de Usuarios.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrarse</button>
+
+    @Html.ActionLink(
+        "Volver",
+        "IniciarSesion",
+        "Cuenta",
+        null,
+        new { @class = "btn btn-secondary" }
+    )
+}

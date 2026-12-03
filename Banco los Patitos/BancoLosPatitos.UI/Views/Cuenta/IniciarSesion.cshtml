@@ -1,0 +1,49 @@
+﻿@model BancoLosPatitos.Abstracciones.ModelosParaUI.InicioDeSesionDto
+
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<h2>Iniciar sesión</h2>
+
+<p>Ingrese con el correo y la contraseña de su cuenta.</p>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm(
+    "IniciarSesion",
+    "Cuenta",
+    new { returnUrl = ViewBag.ReturnUrl },
+    FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.CorreoElectronico, "Correo electrónico", new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.CorreoElectronico, new { @class = "form-control", maxlength = "200", autocomplete = "username", data_validar = "correo" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Contrasena, "Contraseña", new { @class = "form-label" })
+        @Html.PasswordFor(model => model.Contrasena, new { @class = "form-control", autocomplete = "current-password", data_validar = "texto" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+
+    <p class="mt-3 mb-0">
+        ¿No tiene una cuenta?
+        @Html.ActionLink("Registrarse", "Registrar", "Cuenta")
+    </p>
+}

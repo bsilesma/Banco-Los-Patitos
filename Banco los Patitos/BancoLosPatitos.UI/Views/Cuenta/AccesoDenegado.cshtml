@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Acceso denegado";
+}
+
+<div class="tarjeta-error">
+    <h2>Acceso denegado</h2>
+
+    <p class="mb-4">Su usuario no tiene permiso para entrar a esta sección.</p>
+
+    @Html.ActionLink(
+        "Volver al inicio",
+        "Index",
+        "Home",
+        new { area = "" },
+        new { @class = "btn btn-primary" }
+    )
+</div>

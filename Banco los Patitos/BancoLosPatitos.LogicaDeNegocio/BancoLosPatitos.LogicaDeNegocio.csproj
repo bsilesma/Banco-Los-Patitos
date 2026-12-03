@@ -68,6 +68,11 @@
     <Compile Include="Comercios\ObtenerComercio\ObtenerComercioLN.cs" />
     <Compile Include="Comercios\RegistrarComercio\RegistrarComercioLN.cs" />
     <Compile Include="Comercios\ValidadorDeComercio.cs" />
+    <Compile Include="Cuentas\ValidadorDeCuenta.cs" />
+    <Compile Include="Cuentas\ValidarIngresoDeCajero\ValidarIngresoDeCajeroLN.cs" />
+    <Compile Include="Cuentas\ValidarInicioDeSesion\ValidarInicioDeSesionLN.cs" />
+    <Compile Include="Cuentas\ValidarRegistroDeCuenta\ValidarRegistroDeCuentaLN.cs" />
+    <Compile Include="Cuentas\VincularCuenta\VincularCuentaLN.cs" />
     <Compile Include="Configuraciones\EditarConfiguracion\EditarConfiguracionLN.cs" />
     <Compile Include="Configuraciones\ListarComerciosSinConfiguracion\ListarComerciosSinConfiguracionLN.cs" />
     <Compile Include="Configuraciones\ListarConfiguraciones\ListarConfiguracionesLN.cs" />
@@ -80,6 +85,7 @@
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
     <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeLN.cs" />
     <Compile Include="Sinpes\ValidadorDeSinpe.cs" />
+    <Compile Include="Usuarios\CopiadorDeUsuario.cs" />
     <Compile Include="Usuarios\EditarUsuario\EditarUsuarioLN.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosLN.cs" />
     <Compile Include="Usuarios\ObtenerUsuario\ObtenerUsuarioLN.cs" />

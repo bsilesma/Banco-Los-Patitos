@@ -216,6 +216,12 @@ textarea {
     max-width: 640px;
 }
 
+/* Sesión en el menú: correo del usuario y botón para cerrar sesión. */
+.usuario-sesion {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+}
+
 /* Pie */
 footer {
     color: var(--texto-suave);

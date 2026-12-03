@@ -65,6 +65,11 @@
     <Compile Include="LogicaDeNegocio\Comercios\ListarComercios\IListarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercio\IObtenerComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\RegistrarComercio\IRegistrarComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cuentas\RolesDelSistema.cs" />
+    <Compile Include="LogicaDeNegocio\Cuentas\ValidarIngresoDeCajero\IValidarIngresoDeCajeroLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cuentas\ValidarInicioDeSesion\IValidarInicioDeSesionLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cuentas\ValidarRegistroDeCuenta\IValidarRegistroDeCuentaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cuentas\VincularCuenta\IVincularCuentaLN.cs" />
     <Compile Include="LogicaDeNegocio\Configuraciones\EditarConfiguracion\IEditarConfiguracionLN.cs" />
     <Compile Include="LogicaDeNegocio\Configuraciones\ListarComerciosSinConfiguracion\IListarComerciosSinConfiguracionLN.cs" />
     <Compile Include="LogicaDeNegocio\Configuraciones\ListarConfiguraciones\IListarConfiguracionesLN.cs" />
@@ -85,7 +90,9 @@
     <Compile Include="ModelosParaUI\ConfiguracionDto.cs" />
     <Compile Include="ModelosParaUI\EventoBitacoraDto.cs" />
     <Compile Include="ModelosParaUI\EventoRegistradoDto.cs" />
+    <Compile Include="ModelosParaUI\InicioDeSesionDto.cs" />
     <Compile Include="ModelosParaUI\PaginaDeEventosDto.cs" />
+    <Compile Include="ModelosParaUI\RegistroDeCuentaDto.cs" />
     <Compile Include="ModelosParaUI\ReporteMensualDto.cs" />
     <Compile Include="ModelosParaUI\SinpeDto.cs" />
     <Compile Include="ModelosParaUI\UsuarioDto.cs" />

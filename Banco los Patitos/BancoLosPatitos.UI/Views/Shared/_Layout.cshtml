@@ -34,21 +34,31 @@
                 </svg>
                 Banco Los Patitos
             </a>
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Index") })</li>
-                    <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = claseDelLink("Home", "About") })</li>
-                    <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Contact") })</li>
-                    <li>@Html.ActionLink("Comercios", "ListarComercios", "Comercio", new { area = "" }, new { @class = estaEnComercios ? "nav-link activo" : "nav-link" })</li>
-                    <li>@Html.ActionLink("SINPE", "RegistrarSinpe", "Sinpe", new { area = "" }, new { @class = claseDelLink("Sinpe", "RegistrarSinpe") })</li>
-                    <li>@Html.ActionLink("Reportes", "ListarReportes", "Reporte", new { area = "" }, new { @class = claseDelLink("Reporte", null) })</li>
-                    <li>@Html.ActionLink("Bitácora", "ListarEventos", "Bitacora", new { area = "" }, new { @class = claseDelLink("Bitacora", null) })</li>
-                </ul>
-            </div>
+            @if (Request.IsAuthenticated)
+            {
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Index") })</li>
+                        <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = claseDelLink("Home", "About") })</li>
+                        <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Contact") })</li>
+                        <li>@Html.ActionLink("Comercios", "ListarComercios", "Comercio", new { area = "" }, new { @class = estaEnComercios ? "nav-link activo" : "nav-link" })</li>
+                        <li>@Html.ActionLink("SINPE", "RegistrarSinpe", "Sinpe", new { area = "" }, new { @class = claseDelLink("Sinpe", "RegistrarSinpe") })</li>
+                        <li>@Html.ActionLink("Reportes", "ListarReportes", "Reporte", new { area = "" }, new { @class = claseDelLink("Reporte", null) })</li>
+                        <li>@Html.ActionLink("Bitácora", "ListarEventos", "Bitacora", new { area = "" }, new { @class = claseDelLink("Bitacora", null) })</li>
+                    </ul>
+
+                    @using (Html.BeginForm("CerrarSesion", "Cuenta", FormMethod.Post, new { @class = "d-flex align-items-center gap-2 mb-0" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <span class="usuario-sesion">@User.Identity.Name</span>
+                        <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                    }
+                </div>
+            }
         </div>
     </nav>
     <div class="container body-content">

@@ -17,6 +17,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.RegistrarUsuario
             ValidadorDeUsuario.ValidarRegistro(usuario);
 
             string identificacion = usuario.Identificacion.Trim();
+            string correo = usuario.CorreoElectronico.Trim();
 
             using (var contexto = new BancoLosPatitosContext())
             using (var transaccion = contexto.Database.BeginTransaction())
@@ -44,6 +45,15 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.RegistrarUsuario
                         throw new ReglaDeNegocioException("Ya existe un usuario registrado con la identificación " + identificacion + ".");
                     }
 
+                    // El correo es único porque el registro de cuentas de cajero busca al usuario por su correo.
+                    bool correoRepetido = contexto.Usuarios
+                        .Any(x => x.CorreoElectronico == correo);
+
+                    if (correoRepetido)
+                    {
+                        throw new ReglaDeNegocioException("Ya existe un usuario registrado con el correo " + correo + ".");
+                    }
+
                     var nuevo = new Usuario
                     {
                         IdComercio = usuario.IdComercio,
@@ -52,7 +62,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Usuarios.RegistrarUsuario
                         PrimerApellido = usuario.PrimerApellido.Trim(),
                         SegundoApellido = usuario.SegundoApellido.Trim(),
                         Identificacion = identificacion,
-                        CorreoElectronico = usuario.CorreoElectronico.Trim(),
+                        CorreoElectronico = correo,
                         FechaDeRegistro = DateTime.Now,
                         FechaDeModificacion = null,
                         Estado = true

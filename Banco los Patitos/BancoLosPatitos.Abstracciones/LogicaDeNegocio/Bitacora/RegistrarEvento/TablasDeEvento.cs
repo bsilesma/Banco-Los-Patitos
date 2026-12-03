@@ -9,5 +9,6 @@
         public const string Usuarios = "Usuarios";
         public const string ReportesMensuales = "ReportesMensuales";
         public const string Bitacora = "Bitacora";
+        public const string AspNetUsers = "AspNetUsers";
     }
 }
