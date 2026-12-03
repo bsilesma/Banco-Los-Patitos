@@ -5,5 +5,8 @@
     {
         public const string Administrador = "Administrador";
         public const string Cajero = "Cajero";
+
+        // Formato que espera AuthorizeAttribute.Roles: nombres separados por coma.
+        public const string AdministradorOCajero = Administrador + "," + Cajero;
     }
 }

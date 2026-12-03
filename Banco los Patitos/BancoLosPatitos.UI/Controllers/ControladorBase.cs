@@ -1,6 +1,12 @@
-﻿using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
+﻿using BancoLosPatitos.Abstracciones.Excepciones;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas.ValidarIngresoDeCajero;
 using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.LogicaDeNegocio.Bitacora.RegistrarEvento;
+using BancoLosPatitos.LogicaDeNegocio.Cuentas.ValidarIngresoDeCajero;
+using BancoLosPatitos.UI.Filters;
+using Microsoft.AspNet.Identity;
 using System;
 using System.Web.Mvc;
 
@@ -11,10 +17,12 @@ namespace BancoLosPatitos.UI.Controllers
         protected const string MensajeDeErrorInesperado = "Ocurrió un error inesperado. Intente de nuevo.";
 
         private readonly IRegistrarEventoLN _registrarEvento;
+        private readonly IValidarIngresoDeCajeroLN _validarIngresoDeCajero;
 
         protected ControladorBase()
         {
             _registrarEvento = new RegistrarEventoLN();
+            _validarIngresoDeCajero = new ValidarIngresoDeCajeroLN();
         }
 
         protected abstract string TablaDeEvento { get; }
@@ -35,6 +43,40 @@ namespace BancoLosPatitos.UI.Controllers
             {
                 // Si la bitácora falla, el usuario igual recibe el mensaje de error.
             }
+        }
+
+        // El administrador puede entrar a todos los comercios; el cajero solo al suyo.
+        protected bool PuedeAdministrarComercio(int idComercio)
+        {
+            if (User.IsInRole(RolesDelSistema.Administrador))
+            {
+                return true;
+            }
+
+            return ObtenerComercioDelCajero() == idComercio;
+        }
+
+        // Es null si el usuario no es cajero o si su usuario o su comercio ya no están activos.
+        protected int? ObtenerComercioDelCajero()
+        {
+            if (!User.IsInRole(RolesDelSistema.Cajero))
+            {
+                return null;
+            }
+
+            try
+            {
+                return _validarIngresoDeCajero.Validar(Guid.Parse(User.Identity.GetUserId()));
+            }
+            catch (ReglaDeNegocioException)
+            {
+                return null;
+            }
+        }
+
+        protected ActionResult MostrarAccesoDenegado()
+        {
+            return AutorizarRolAttribute.CrearAccesoDenegado(Response);
         }
     }
 }

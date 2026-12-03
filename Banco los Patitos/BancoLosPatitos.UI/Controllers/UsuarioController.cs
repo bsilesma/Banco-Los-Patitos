@@ -1,6 +1,7 @@
 ﻿using BancoLosPatitos.Abstracciones.Excepciones;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercio;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Usuarios.EditarUsuario;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Usuarios.ObtenerUsuario;
@@ -11,12 +12,14 @@ using BancoLosPatitos.LogicaDeNegocio.Usuarios.EditarUsuario;
 using BancoLosPatitos.LogicaDeNegocio.Usuarios.ListarUsuarios;
 using BancoLosPatitos.LogicaDeNegocio.Usuarios.ObtenerUsuario;
 using BancoLosPatitos.LogicaDeNegocio.Usuarios.RegistrarUsuario;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.Administrador)]
     public class UsuarioController : ControladorBase
     {
         private readonly IListarUsuariosLN _listarUsuarios;

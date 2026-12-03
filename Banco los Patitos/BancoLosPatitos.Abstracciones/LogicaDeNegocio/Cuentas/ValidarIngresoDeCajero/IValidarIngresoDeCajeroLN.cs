@@ -4,6 +4,7 @@ namespace BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas.ValidarIngresoDe
 {
     public interface IValidarIngresoDeCajeroLN
     {
-        void Validar(Guid idNetUser);
+        // Devuelve el comercio del cajero si su usuario y su comercio siguen activos.
+        int Validar(Guid idNetUser);
     }
 }

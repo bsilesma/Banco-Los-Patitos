@@ -1,16 +1,19 @@
 ﻿using BancoLosPatitos.Abstracciones.Excepciones;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Reportes.GenerarReportes;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Reportes.ListarReportes;
 using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.LogicaDeNegocio.Reportes.GenerarReportes;
 using BancoLosPatitos.LogicaDeNegocio.Reportes.ListarReportes;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.Administrador)]
     public class ReporteController : ControladorBase
     {
         private readonly IListarReportesLN _listarReportes;

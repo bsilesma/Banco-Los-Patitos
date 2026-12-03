@@ -5,18 +5,21 @@ using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Configuraciones.ListarComerc
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Configuraciones.ListarConfiguraciones;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Configuraciones.ObtenerConfiguracion;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Configuraciones.RegistrarConfiguracion;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.LogicaDeNegocio.Configuraciones.EditarConfiguracion;
 using BancoLosPatitos.LogicaDeNegocio.Configuraciones.ListarComerciosSinConfiguracion;
 using BancoLosPatitos.LogicaDeNegocio.Configuraciones.ListarConfiguraciones;
 using BancoLosPatitos.LogicaDeNegocio.Configuraciones.ObtenerConfiguracion;
 using BancoLosPatitos.LogicaDeNegocio.Configuraciones.RegistrarConfiguracion;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.Administrador)]
     public class ConfiguracionController : ControladorBase
     {
         private readonly IListarConfiguracionesLN _listarConfiguraciones;

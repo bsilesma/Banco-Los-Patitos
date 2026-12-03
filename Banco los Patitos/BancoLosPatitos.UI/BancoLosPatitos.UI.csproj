@@ -167,6 +167,7 @@
     <Compile Include="Controllers\ReporteController.cs" />
     <Compile Include="Controllers\SinpeController.cs" />
     <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Filters\AutorizarRolAttribute.cs" />
     <Compile Include="MigracionesIdentity\202612031927581_CrearTablasDeIdentity.cs" />
     <Compile Include="MigracionesIdentity\202612031927581_CrearTablasDeIdentity.Designer.cs">
       <DependentUpon>202612031927581_CrearTablasDeIdentity.cs</DependentUpon>

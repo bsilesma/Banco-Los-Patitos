@@ -1,15 +1,18 @@
 ﻿using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.ListarEventos;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.ObtenerEvento;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.LogicaDeNegocio.Bitacora.ListarEventos;
 using BancoLosPatitos.LogicaDeNegocio.Bitacora.ObtenerEvento;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.Administrador)]
     public class BitacoraController : ControladorBase
     {
         private readonly IListarEventosLN _listarEventos;

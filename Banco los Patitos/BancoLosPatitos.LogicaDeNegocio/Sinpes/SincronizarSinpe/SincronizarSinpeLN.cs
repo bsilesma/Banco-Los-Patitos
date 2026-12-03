@@ -14,7 +14,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
         private const int TipoPlataforma = 1;
         private const int TipoAmbas = 3;
 
-        public void Sincronizar(int idSinpe)
+        public void Sincronizar(int idSinpe, int idComercio)
         {
             using (var contexto = new BancoLosPatitosContext())
             using (var transaccion = contexto.Database.BeginTransaction())
@@ -41,6 +41,11 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
                     if (caja == null)
                     {
                         throw new ReglaDeNegocioException("No existe una caja con el teléfono " + sinpe.TelefonoDestinatario + ".");
+                    }
+
+                    if (caja.IdComercio != idComercio)
+                    {
+                        throw new ReglaDeNegocioException("El SINPE no pertenece a una caja de este comercio.");
                     }
 
                     if (!caja.Estado)

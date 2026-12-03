@@ -1,4 +1,5 @@
-﻿@{
+﻿@using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas
+@{
     // Resalta en el menú la sección donde está el usuario.
     string controladorActual = ViewContext.RouteData.Values["controller"].ToString();
     string accionActual = ViewContext.RouteData.Values["action"].ToString();
@@ -11,6 +12,7 @@
     // Los SINPE de una caja se abren desde Cajas, por eso cuentan como parte de Comercios.
     bool estaEnSinpeDeCaja = estaEn("Sinpe") && string.Equals(accionActual, "ListarSinpePorCaja", StringComparison.OrdinalIgnoreCase);
     bool estaEnComercios = estaEn("Comercio") || estaEn("Caja") || estaEn("Configuracion") || estaEn("Usuario") || estaEnSinpeDeCaja;
+    bool estaEnCajas = estaEn("Caja") || estaEnSinpeDeCaja;
 }
 <!DOCTYPE html>
 <html>
@@ -45,10 +47,17 @@
                         <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Index") })</li>
                         <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = claseDelLink("Home", "About") })</li>
                         <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Contact") })</li>
-                        <li>@Html.ActionLink("Comercios", "ListarComercios", "Comercio", new { area = "" }, new { @class = estaEnComercios ? "nav-link activo" : "nav-link" })</li>
-                        <li>@Html.ActionLink("SINPE", "RegistrarSinpe", "Sinpe", new { area = "" }, new { @class = claseDelLink("Sinpe", "RegistrarSinpe") })</li>
-                        <li>@Html.ActionLink("Reportes", "ListarReportes", "Reporte", new { area = "" }, new { @class = claseDelLink("Reporte", null) })</li>
-                        <li>@Html.ActionLink("Bitácora", "ListarEventos", "Bitacora", new { area = "" }, new { @class = claseDelLink("Bitacora", null) })</li>
+                        @if (User.IsInRole(RolesDelSistema.Administrador))
+                        {
+                            <li>@Html.ActionLink("Comercios", "ListarComercios", "Comercio", new { area = "" }, new { @class = estaEnComercios ? "nav-link activo" : "nav-link" })</li>
+                            <li>@Html.ActionLink("SINPE", "RegistrarSinpe", "Sinpe", new { area = "" }, new { @class = claseDelLink("Sinpe", "RegistrarSinpe") })</li>
+                            <li>@Html.ActionLink("Reportes", "ListarReportes", "Reporte", new { area = "" }, new { @class = claseDelLink("Reporte", null) })</li>
+                            <li>@Html.ActionLink("Bitácora", "ListarEventos", "Bitacora", new { area = "" }, new { @class = claseDelLink("Bitacora", null) })</li>
+                        }
+                        else if (User.IsInRole(RolesDelSistema.Cajero))
+                        {
+                            <li>@Html.ActionLink("Cajas", "MisCajas", "Caja", new { area = "" }, new { @class = estaEnCajas ? "nav-link activo" : "nav-link" })</li>
+                        }
                     </ul>
 
                     @using (Html.BeginForm("CerrarSesion", "Cuenta", FormMethod.Post, new { @class = "d-flex align-items-center gap-2 mb-0" }))

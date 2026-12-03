@@ -1,6 +1,7 @@
 ﻿using BancoLosPatitos.Abstracciones.Excepciones;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarEvento;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cajas.ObtenerCaja;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Sinpes.ListarSinpePorCaja;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Sinpes.RegistrarSinpe;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Sinpes.SincronizarSinpe;
@@ -9,12 +10,14 @@ using BancoLosPatitos.LogicaDeNegocio.Cajas.ObtenerCaja;
 using BancoLosPatitos.LogicaDeNegocio.Sinpes.ListarSinpePorCaja;
 using BancoLosPatitos.LogicaDeNegocio.Sinpes.RegistrarSinpe;
 using BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.AdministradorOCajero)]
     public class SinpeController : ControladorBase
     {
         private readonly IRegistrarSinpeLN _registrarSinpe;
@@ -50,6 +53,11 @@ namespace BancoLosPatitos.UI.Controllers
                     return HttpNotFound();
                 }
 
+                if (!PuedeAdministrarComercio(caja.IdComercio))
+                {
+                    return MostrarAccesoDenegado();
+                }
+
                 CargarCaja(caja);
                 List<SinpeDto> laListaDeSinpe = _listarSinpePorCaja.ObtenerPorTelefono(caja.TelefonoSINPE);
 
@@ -63,12 +71,14 @@ namespace BancoLosPatitos.UI.Controllers
             }
         }
 
+        [AutorizarRol(Roles = RolesDelSistema.Administrador)]
         [HttpGet]
         public ActionResult RegistrarSinpe()
         {
             return View(new SinpeDto());
         }
 
+        [AutorizarRol(Roles = RolesDelSistema.Administrador)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RegistrarSinpe(SinpeDto sinpe)
@@ -101,7 +111,20 @@ namespace BancoLosPatitos.UI.Controllers
         {
             try
             {
-                _sincronizarSinpe.Sincronizar(idSinpe);
+                CajaDto caja = _obtenerCaja.BuscarPorId(idCaja);
+
+                if (caja == null)
+                {
+                    return HttpNotFound();
+                }
+
+                if (!PuedeAdministrarComercio(caja.IdComercio))
+                {
+                    return MostrarAccesoDenegado();
+                }
+
+                // Se envía el comercio de la caja revisada para que no se sincronice un SINPE de otro comercio.
+                _sincronizarSinpe.Sincronizar(idSinpe, caja.IdComercio);
 
                 TempData["Mensaje"] = "El SINPE se sincronizó correctamente.";
             }

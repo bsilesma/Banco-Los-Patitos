@@ -4,17 +4,20 @@ using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Comercios.EditarComercio;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Comercios.ListarComercios;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercio;
 using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Comercios.RegistrarComercio;
+using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas;
 using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.LogicaDeNegocio.Comercios.EditarComercio;
 using BancoLosPatitos.LogicaDeNegocio.Comercios.ListarComercios;
 using BancoLosPatitos.LogicaDeNegocio.Comercios.ObtenerComercio;
 using BancoLosPatitos.LogicaDeNegocio.Comercios.RegistrarComercio;
+using BancoLosPatitos.UI.Filters;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace BancoLosPatitos.UI.Controllers
 {
+    [AutorizarRol(Roles = RolesDelSistema.Administrador)]
     public class ComercioController : ControladorBase
     {
         private readonly IListarComerciosLN _listarComercios;

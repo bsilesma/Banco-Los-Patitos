@@ -1,4 +1,5 @@
-﻿@{
+﻿@using BancoLosPatitos.Abstracciones.LogicaDeNegocio.Cuentas
+@{
     ViewBag.Title = "Error";
 }
 
@@ -15,11 +16,14 @@
         new { @class = "btn btn-primary" }
     )
 
-    @Html.ActionLink(
-        "Ver comercios",
-        "ListarComercios",
-        "Comercio",
-        new { area = "" },
-        new { @class = "btn btn-outline-primary" }
-    )
+    @if (User.IsInRole(RolesDelSistema.Administrador))
+    {
+        @Html.ActionLink(
+            "Ver comercios",
+            "ListarComercios",
+            "Comercio",
+            new { area = "" },
+            new { @class = "btn btn-outline-primary" }
+        )
+    }
 </div>

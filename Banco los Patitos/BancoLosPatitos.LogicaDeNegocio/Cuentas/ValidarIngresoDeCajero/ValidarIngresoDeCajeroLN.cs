@@ -8,7 +8,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Cuentas.ValidarIngresoDeCajero
 {
     public class ValidarIngresoDeCajeroLN : IValidarIngresoDeCajeroLN
     {
-        public void Validar(Guid idNetUser)
+        public int Validar(Guid idNetUser)
         {
             using (var contexto = new BancoLosPatitosContext())
             {
@@ -34,6 +34,8 @@ namespace BancoLosPatitos.LogicaDeNegocio.Cuentas.ValidarIngresoDeCajero
                 {
                     throw new ReglaDeNegocioException("El comercio al que pertenece está inactivo. Contacte al administrador.");
                 }
+
+                return usuario.IdComercio;
             }
         }
     }
