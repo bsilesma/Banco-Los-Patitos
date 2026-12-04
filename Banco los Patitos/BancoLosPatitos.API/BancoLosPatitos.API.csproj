@@ -158,6 +158,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AutenticacionController.cs" />
     <Compile Include="Controllers\ControladorBaseApi.cs" />
+    <Compile Include="Controllers\RutaNoEncontradaController.cs" />
     <Compile Include="Controllers\SinpeController.cs" />
     <Compile Include="Filters\AutorizarTokenAttribute.cs" />
     <Compile Include="Models\RespuestaApiDto.cs" />

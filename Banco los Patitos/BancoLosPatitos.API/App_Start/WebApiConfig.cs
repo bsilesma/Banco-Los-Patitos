@@ -14,6 +14,12 @@ namespace BancoLosPatitos.API
             config.Formatters.Remove(config.Formatters.XmlFormatter);
 
             config.MapHttpAttributeRoutes();
+
+            // Va después de las rutas por atributo: solo recibe las direcciones que ninguna de ellas reconoce.
+            config.Routes.MapHttpRoute(
+                name: "RutaNoEncontrada",
+                routeTemplate: "{*ruta}",
+                defaults: new { controller = "RutaNoEncontrada", action = "Responder" });
         }
     }
 }

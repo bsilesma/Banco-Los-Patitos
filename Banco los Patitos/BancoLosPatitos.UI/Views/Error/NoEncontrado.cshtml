@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Página no encontrada";
+}
+
+<div class="tarjeta-error">
+    <h2>No encontramos esa página</h2>
+
+    <p class="mb-4">La dirección no existe o el registro que busca ya no está disponible. Revise la dirección o vuelva al inicio.</p>
+
+    @Html.ActionLink(
+        "Volver al inicio",
+        "Index",
+        "Home",
+        new { area = "" },
+        new { @class = "btn btn-primary" }
+    )
+</div>

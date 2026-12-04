@@ -164,6 +164,7 @@
     <Compile Include="Controllers\ConfiguracionController.cs" />
     <Compile Include="Controllers\ControladorBase.cs" />
     <Compile Include="Controllers\CuentaController.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
     <Compile Include="Controllers\SinpeController.cs" />
     <Compile Include="Controllers\UsuarioController.cs" />
@@ -245,6 +246,7 @@
     <Content Include="Views\Cuenta\AccesoDenegado.cshtml" />
     <Content Include="Views\Cuenta\IniciarSesion.cshtml" />
     <Content Include="Views\Cuenta\Registrar.cshtml" />
+    <Content Include="Views\Error\NoEncontrado.cshtml" />
     <Content Include="Views\Configuracion\EditarConfiguracion.cshtml" />
     <Content Include="Views\Configuracion\ListarConfiguraciones.cshtml" />
     <Content Include="Views\Configuracion\RegistrarConfiguracion.cshtml" />

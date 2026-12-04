@@ -45,6 +45,18 @@ namespace BancoLosPatitos.UI.Controllers
             }
         }
 
+        // Registra lo que se escapa del try/catch de una acción y que HandleErrorAttribute ya mostró como página de error.
+        // Si no lo manejó, el error sigue hasta Application_Error y se registra allá.
+        protected override void OnException(ExceptionContext filterContext)
+        {
+            if (filterContext.ExceptionHandled)
+            {
+                RegistrarError(filterContext.Exception);
+            }
+
+            base.OnException(filterContext);
+        }
+
         // El administrador puede entrar a todos los comercios; el cajero solo al suyo.
         protected bool PuedeAdministrarComercio(int idComercio)
         {

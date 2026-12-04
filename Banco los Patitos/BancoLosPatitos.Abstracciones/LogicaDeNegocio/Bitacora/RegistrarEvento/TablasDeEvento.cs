@@ -10,5 +10,8 @@
         public const string ReportesMensuales = "ReportesMensuales";
         public const string Bitacora = "Bitacora";
         public const string AspNetUsers = "AspNetUsers";
+
+        // Errores que ocurren fuera de un controller y llegan a Application_Error.
+        public const string Aplicacion = "Aplicacion";
     }
 }
