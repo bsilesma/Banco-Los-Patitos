@@ -2,7 +2,7 @@
 {
     public interface ISincronizarSinpeLN
     {
-        // Solo sincroniza el SINPE si llegó a una caja del comercio indicado.
-        void Sincronizar(int idSinpe, int idComercio);
+        // Solo sincroniza si el SINPE llegó a una caja del comercio indicado y su configuración permite ese origen.
+        void Sincronizar(int idSinpe, int idComercio, OrigenDeSincronizacion origen);
     }
 }

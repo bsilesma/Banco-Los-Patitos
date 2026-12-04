@@ -5,16 +5,14 @@ using BancoLosPatitos.Abstracciones.ModelosParaUI;
 using BancoLosPatitos.AccesoADatos.Contexto;
 using BancoLosPatitos.AccesoADatos.Entidades;
 using BancoLosPatitos.LogicaDeNegocio.Bitacora.RegistrarEvento;
+using BancoLosPatitos.LogicaDeNegocio.Configuraciones;
 using System.Linq;
 
 namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
 {
     public class SincronizarSinpeLN : ISincronizarSinpeLN
     {
-        private const int TipoPlataforma = 1;
-        private const int TipoAmbas = 3;
-
-        public void Sincronizar(int idSinpe, int idComercio)
+        public void Sincronizar(int idSinpe, int idComercio, OrigenDeSincronizacion origen)
         {
             using (var contexto = new BancoLosPatitosContext())
             using (var transaccion = contexto.Database.BeginTransaction())
@@ -29,11 +27,6 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
                         throw new ReglaDeNegocioException("El SINPE que intenta sincronizar no existe.");
                     }
 
-                    if (sinpe.Estado)
-                    {
-                        throw new ReglaDeNegocioException("El SINPE ya está sincronizado.");
-                    }
-
                     // El teléfono SINPE es único entre todas las cajas, así que identifica a una sola.
                     var caja = contexto.Cajas
                         .FirstOrDefault(x => x.TelefonoSINPE == sinpe.TelefonoDestinatario);
@@ -43,9 +36,15 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
                         throw new ReglaDeNegocioException("No existe una caja con el teléfono " + sinpe.TelefonoDestinatario + ".");
                     }
 
+                    // Se revisa antes que el estado para no dar detalles de SINPE de otros comercios.
                     if (caja.IdComercio != idComercio)
                     {
                         throw new ReglaDeNegocioException("El SINPE no pertenece a una caja de este comercio.");
+                    }
+
+                    if (sinpe.Estado)
+                    {
+                        throw new ReglaDeNegocioException("El SINPE ya está sincronizado.");
                     }
 
                     if (!caja.Estado)
@@ -56,12 +55,7 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
                     var comercio = contexto.Comercios
                         .First(x => x.IdComercio == caja.IdComercio);
 
-                    if (!comercio.Estado)
-                    {
-                        throw new ReglaDeNegocioException("El comercio " + comercio.Nombre + " está inactivo y no puede sincronizar SINPE.");
-                    }
-
-                    ValidarConfiguracion(contexto, comercio);
+                    ValidadorDeSincronizacion.Validar(contexto, comercio, origen);
 
                     Sinpe anterior = Copiar(sinpe);
 
@@ -86,28 +80,6 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
                     transaccion.Rollback();
                     throw;
                 }
-            }
-        }
-
-        // La sincronización desde la aplicación web solo aplica a configuraciones Plataforma o Ambas.
-        private static void ValidarConfiguracion(BancoLosPatitosContext contexto, Comercio comercio)
-        {
-            var configuracion = contexto.Configuraciones
-                .FirstOrDefault(x => x.IdComercio == comercio.IdComercio);
-
-            if (configuracion == null)
-            {
-                throw new ReglaDeNegocioException("El comercio " + comercio.Nombre + " no tiene una configuración registrada y no puede sincronizar SINPE.");
-            }
-
-            if (!configuracion.Estado)
-            {
-                throw new ReglaDeNegocioException("La configuración del comercio " + comercio.Nombre + " está inactiva y no puede sincronizar SINPE.");
-            }
-
-            if (configuracion.TipoConfiguracion != TipoPlataforma && configuracion.TipoConfiguracion != TipoAmbas)
-            {
-                throw new ReglaDeNegocioException("La configuración del comercio " + comercio.Nombre + " es Externa; sus SINPE se sincronizan por medio del API.");
             }
         }
 

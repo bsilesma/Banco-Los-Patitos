@@ -65,6 +65,7 @@
     <Compile Include="LogicaDeNegocio\Comercios\ListarComercios\IListarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercio\IObtenerComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\RegistrarComercio\IRegistrarComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\ValidarAccesoAlApi\IValidarAccesoAlApiLN.cs" />
     <Compile Include="LogicaDeNegocio\Cuentas\RolesDelSistema.cs" />
     <Compile Include="LogicaDeNegocio\Cuentas\ValidarIngresoDeCajero\IValidarIngresoDeCajeroLN.cs" />
     <Compile Include="LogicaDeNegocio\Cuentas\ValidarInicioDeSesion\IValidarInicioDeSesionLN.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="LogicaDeNegocio\Sinpes\ListarSinpePorCaja\IListarSinpePorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\SincronizarSinpe\ISincronizarSinpeLN.cs" />
+    <Compile Include="LogicaDeNegocio\Sinpes\SincronizarSinpe\OrigenDeSincronizacion.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\EditarUsuario\IEditarUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ListarUsuarios\IListarUsuariosLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ObtenerUsuario\IObtenerUsuarioLN.cs" />

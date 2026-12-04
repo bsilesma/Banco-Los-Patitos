@@ -124,7 +124,7 @@ namespace BancoLosPatitos.UI.Controllers
                 }
 
                 // Se envía el comercio de la caja revisada para que no se sincronice un SINPE de otro comercio.
-                _sincronizarSinpe.Sincronizar(idSinpe, caja.IdComercio);
+                _sincronizarSinpe.Sincronizar(idSinpe, caja.IdComercio, OrigenDeSincronizacion.Plataforma);
 
                 TempData["Mensaje"] = "El SINPE se sincronizó correctamente.";
             }

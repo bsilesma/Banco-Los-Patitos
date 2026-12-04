@@ -67,6 +67,7 @@
     <Compile Include="Comercios\ListarComercios\ListarComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerComercio\ObtenerComercioLN.cs" />
     <Compile Include="Comercios\RegistrarComercio\RegistrarComercioLN.cs" />
+    <Compile Include="Comercios\ValidarAccesoAlApi\ValidarAccesoAlApiLN.cs" />
     <Compile Include="Comercios\ValidadorDeComercio.cs" />
     <Compile Include="Cuentas\ValidadorDeCuenta.cs" />
     <Compile Include="Cuentas\ValidarIngresoDeCajero\ValidarIngresoDeCajeroLN.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="Configuraciones\ObtenerConfiguracion\ObtenerConfiguracionLN.cs" />
     <Compile Include="Configuraciones\RegistrarConfiguracion\RegistrarConfiguracionLN.cs" />
     <Compile Include="Configuraciones\ValidadorDeConfiguracion.cs" />
+    <Compile Include="Configuraciones\ValidadorDeSincronizacion.cs" />
     <Compile Include="Reportes\GenerarReportes\GenerarReportesLN.cs" />
     <Compile Include="Reportes\ListarReportes\ListarReportesLN.cs" />
     <Compile Include="Sinpes\ListarSinpePorCaja\ListarSinpePorCajaLN.cs" />
