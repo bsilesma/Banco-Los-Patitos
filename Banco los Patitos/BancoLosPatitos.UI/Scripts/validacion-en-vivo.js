@@ -122,6 +122,14 @@
         var maximo = control.getAttribute('maxlength');
 
         control.classList.toggle('is-invalid', error !== null && mostrarError);
+
+        // Los formularios con data-solo-errores no muestran contador ni marcas de campo correcto.
+        if (control.form.hasAttribute('data-solo-errores')) {
+            ayuda.textContent = error !== null && mostrarError ? error : '';
+            ayuda.className = 'ayuda-campo error';
+            return error === null;
+        }
+
         // El verde solo aparece cuando el usuario ya tocó el campo, no al abrir el formulario.
         control.classList.toggle('is-valid', error === null && control.value !== '' && mostrarError);
 

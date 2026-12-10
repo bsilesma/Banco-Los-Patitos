@@ -1,10 +1,35 @@
 ﻿@{
     ViewBag.Title = "Acerca de";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <p>Banco Los Patitos creó SINPE Empresarial para que los comercios con varias cajas puedan verificar que el dinero de cada pago llegó a la caja correcta y así sincronizar su facturación.</p>
-    <p>La plataforma cobra una comisión por cada pago electrónico recibido para mantener el servicio.</p>
-</main>
+<div>
+    <h1 id="title">@ViewBag.Title</h1>
+    <p class="lead">@ViewBag.Message</p>
+
+    <div class="row g-3">
+        <section class="col-md-4" aria-labelledby="verificacionTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="verificacionTitle" class="h5 card-title">Verificación de pagos</h2>
+                    <p class="card-text">Los comercios con varias cajas pueden comprobar que el dinero de cada pago llegó a la caja correcta.</p>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-4" aria-labelledby="facturacionTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="facturacionTitle" class="h5 card-title">Sincronización</h2>
+                    <p class="card-text">Cada pago verificado puede sincronizarse con la facturación del comercio.</p>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-4" aria-labelledby="comisionTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="comisionTitle" class="h5 card-title">Comisión</h2>
+                    <p class="card-text">La plataforma cobra una comisión por cada pago electrónico recibido para mantener el servicio.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

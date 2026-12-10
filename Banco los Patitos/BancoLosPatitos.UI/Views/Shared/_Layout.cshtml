@@ -15,7 +15,7 @@
     bool estaEnCajas = estaEn("Caja") || estaEnSinpeDeCaja;
 }
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta charset="utf-8" />
@@ -25,10 +25,11 @@
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark barra-banco">
-        <div class="container">
+    <a class="visually-hidden-focusable saltar-contenido" href="#contenido-principal">Saltar al contenido</a>
+    <nav class="navbar navbar-expand-lg navbar-dark barra-banco">
+        <div class="container-fluid px-3 px-xl-4">
             <a class="navbar-brand" href="@Url.Action("Index", "Home", new { area = "" })">
-                <svg class="pato" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                <svg class="pato" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
                     <ellipse class="cuerpo" cx="15" cy="21" rx="11" ry="7"></ellipse>
                     <circle class="cuerpo" cx="21" cy="11" r="6"></circle>
                     <path class="pico" d="M26 11.5 L31 12.5 L26 14.2 Z"></path>
@@ -39,11 +40,11 @@
             @if (Request.IsAuthenticated)
             {
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="Alternar navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div id="navbarSupportedContent" class="collapse navbar-collapse align-items-center">
+                    <ul class="navbar-nav mx-auto align-items-lg-center gap-1">
                         <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Index") })</li>
                         <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = claseDelLink("Home", "About") })</li>
                         <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = claseDelLink("Home", "Contact") })</li>
@@ -63,18 +64,34 @@
                     @using (Html.BeginForm("CerrarSesion", "Cuenta", FormMethod.Post, new { @class = "d-flex align-items-center gap-2 mb-0" }))
                     {
                         @Html.AntiForgeryToken()
-                        <span class="usuario-sesion">@User.Identity.Name</span>
-                        <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                        <span class="usuario-sesion d-lg-none d-xl-inline">@User.Identity.Name</span>
+                        <button type="submit" class="btn btn-sm boton-salir">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"></path></svg>
+                            Cerrar sesión
+                        </button>
                     }
                 </div>
             }
         </div>
     </nav>
     <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - Banco Los Patitos</p>
+        <main id="contenido-principal" tabindex="-1">
+            @RenderBody()
+        </main>
+        <footer class="pie-banco d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <svg class="pato" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                    <ellipse class="cuerpo" cx="15" cy="21" rx="11" ry="7"></ellipse>
+                    <circle class="cuerpo" cx="21" cy="11" r="6"></circle>
+                    <path class="pico" d="M26 11.5 L31 12.5 L26 14.2 Z"></path>
+                    <circle class="ojo" cx="22.5" cy="9.6" r="1.1"></circle>
+                </svg>
+                <span>&copy; @DateTime.Now.Year - Banco Los Patitos</span>
+            </div>
+            @if (Request.IsAuthenticated)
+            {
+                <a href="@Url.Action("Contact", "Home", new { area = "" })">Soporte</a>
+            }
         </footer>
     </div>
 

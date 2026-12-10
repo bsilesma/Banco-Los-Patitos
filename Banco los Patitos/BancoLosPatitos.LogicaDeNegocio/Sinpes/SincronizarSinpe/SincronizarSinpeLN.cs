@@ -83,6 +83,25 @@ namespace BancoLosPatitos.LogicaDeNegocio.Sinpes.SincronizarSinpe
             }
         }
 
+        public bool PuedeSincronizar(int idCaja, OrigenDeSincronizacion origen)
+        {
+            using (var contexto = new BancoLosPatitosContext())
+            {
+                var caja = contexto.Cajas
+                    .FirstOrDefault(x => x.IdCaja == idCaja);
+
+                if (caja == null || !caja.Estado)
+                {
+                    return false;
+                }
+
+                var comercio = contexto.Comercios
+                    .First(x => x.IdComercio == caja.IdComercio);
+
+                return ValidadorDeSincronizacion.ObtenerMotivoDeRechazo(contexto, comercio, origen) == null;
+            }
+        }
+
         // Copia los valores antes de modificarlos, porque la entidad original cambia al sincronizar.
         private static Sinpe Copiar(Sinpe sinpe)
         {

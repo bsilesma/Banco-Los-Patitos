@@ -11,23 +11,25 @@
     };
 }
 
-<h2>Registrarse</h2>
-
-<p>Cree su cuenta con su correo, una contraseña y el rol que le corresponde.</p>
-
-@if (ViewBag.Error != null)
-{
-    <div class="alert alert-danger">
-        @ViewBag.Error
-    </div>
-}
-
+<div class="tarjeta-acceso tarjeta-login">
 @using (Html.BeginForm(
     "Registrar",
     "Cuenta",
     FormMethod.Post))
 {
     @Html.AntiForgeryToken()
+
+    <div class="encabezado-acceso">
+        <h1>Registrarse</h1>
+        <p>Cree su cuenta con su correo, una contraseña y el rol que le corresponde.</p>
+    </div>
+
+    if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @ViewBag.Error
+        </div>
+    }
 
     <div class="mb-3">
         @Html.LabelFor(model => model.CorreoElectronico, "Correo electrónico", new { @class = "form-label" })
@@ -46,13 +48,11 @@
         <div class="form-text">Si es cajero, el administrador debe haber registrado antes su correo en el módulo de Usuarios.</div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Registrarse</button>
+    <button type="submit" class="btn btn-primary w-100">Registrarse</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "IniciarSesion",
-        "Cuenta",
-        null,
-        new { @class = "btn btn-secondary" }
-    )
+    <p class="mt-2 mb-0 text-center">
+        ¿Ya tiene una cuenta?
+        @Html.ActionLink("Iniciar sesión", "IniciarSesion", "Cuenta")
+    </p>
 }
+</div>

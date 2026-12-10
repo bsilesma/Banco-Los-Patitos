@@ -4,7 +4,14 @@
     ViewBag.Title = "Registrar SINPE";
 }
 
-<h2>Registrar SINPE</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Registrar SINPE</h2>
+        <p class="descripcion-pagina">Simule un pago electrónico hacia una caja activa.</p>
+    </div>
+</div>
 
 @if (ViewBag.Error != null)
 {
@@ -20,33 +27,41 @@
 {
     @Html.AntiForgeryToken()
 
-    <div class="mb-3">
-        @Html.LabelFor(model => model.TelefonoOrigen, "Teléfono origen", new { @class = "form-label" })
-        @Html.TextBoxFor(model => model.TelefonoOrigen, new { @class = "form-control", maxlength = "8", data_validar = "telefono" })
-    </div>
+    <div class="row gx-3">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.TelefonoOrigen, "Teléfono origen", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.TelefonoOrigen, new { @class = "form-control", maxlength = "8", data_validar = "telefono" })
+        </div>
 
-    <div class="mb-3">
-        @Html.LabelFor(model => model.NombreOrigen, "Nombre origen", new { @class = "form-label" })
-        @Html.TextBoxFor(model => model.NombreOrigen, new { @class = "form-control", maxlength = "200", data_validar = "texto" })
-    </div>
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.NombreOrigen, "Nombre origen", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.NombreOrigen, new { @class = "form-control", maxlength = "200", data_validar = "texto" })
+        </div>
 
-    <div class="mb-3">
-        @Html.LabelFor(model => model.TelefonoDestinatario, "Teléfono destinatario", new { @class = "form-label" })
-        @Html.TextBoxFor(model => model.TelefonoDestinatario, new { @class = "form-control", maxlength = "8", data_validar = "telefono" })
-    </div>
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.TelefonoDestinatario, "Teléfono destinatario", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.TelefonoDestinatario, new { @class = "form-control", maxlength = "8", data_validar = "telefono" })
+        </div>
 
-    <div class="mb-3">
-        @Html.LabelFor(model => model.Monto, "Monto", new { @class = "form-label" })
-        <div class="input-group campo-con-simbolo">
-            <span class="input-group-text">₡</span>
-            @Html.TextBoxFor(model => model.Monto, new { @class = "form-control", placeholder = "Ej.: 4500,50", data_validar = "monto" })
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.Monto, "Monto", new { @class = "form-label" })
+            <div class="input-group campo-con-simbolo">
+                <span class="input-group-text">₡</span>
+                @Html.TextBoxFor(model => model.Monto, new { @class = "form-control", placeholder = "Ej.: 4500,50", data_validar = "monto" })
+            </div>
+        </div>
+
+        <div class="col-12 mb-3">
+            @Html.LabelFor(model => model.Descripcion, "Descripción (opcional)", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", maxlength = "50", data_validar = "opcional" })
         </div>
     </div>
 
-    <div class="mb-3">
-        @Html.LabelFor(model => model.Descripcion, "Descripción (opcional)", new { @class = "form-label" })
-        @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", maxlength = "50", data_validar = "opcional" })
-    </div>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Registrar SINPE</button>
 
-    <button type="submit" class="btn btn-primary">Registrar SINPE</button>
+        @Html.ActionLink("Cancelar", "Index", "Home", null, new { @class = "btn btn-secondary" })
+    </div>
 }
+
+</div>

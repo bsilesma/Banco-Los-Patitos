@@ -29,11 +29,11 @@ namespace BancoLosPatitos.UI.Controllers
             get { return TablasDeEvento.Bitacora; }
         }
 
-        public ActionResult ListarEventos(int pagina = 1)
+        public ActionResult ListarEventos(FiltroDeEventosDto filtro, int pagina = 1)
         {
             try
             {
-                PaginaDeEventosDto laPaginaDeEventos = _listarEventos.ObtenerPagina(pagina);
+                PaginaDeEventosDto laPaginaDeEventos = _listarEventos.ObtenerPagina(pagina, filtro);
 
                 return View(laPaginaDeEventos);
             }
@@ -46,7 +46,8 @@ namespace BancoLosPatitos.UI.Controllers
                 {
                     Eventos = new List<EventoRegistradoDto>(),
                     PaginaActual = 1,
-                    TotalDePaginas = 1
+                    TotalDePaginas = 1,
+                    Filtro = filtro
                 });
             }
         }

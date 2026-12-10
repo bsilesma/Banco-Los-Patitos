@@ -4,7 +4,14 @@
     ViewBag.Title = "Registrar configuración";
 }
 
-<h2>Registrar configuración</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Registrar configuración</h2>
+        <p class="descripcion-pagina">Defina cómo opera y cuánto paga un comercio.</p>
+    </div>
+</div>
 
 @if (ViewBag.Error != null)
 {
@@ -57,13 +64,17 @@
         @Html.TextBoxFor(model => model.Comision, new { @class = "form-control", maxlength = "3", data_validar = "porcentaje" })
     </div>
 
-    <button type="submit" class="btn btn-primary">Registrar</button>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Registrar</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "ListarConfiguraciones",
-        "Configuracion",
-        null,
-        new { @class = "btn btn-secondary" }
-    )
+        @Html.ActionLink(
+            "Cancelar",
+            "ListarConfiguraciones",
+            "Configuracion",
+            null,
+            new { @class = "btn btn-secondary" }
+        )
+    </div>
 }
+
+</div>

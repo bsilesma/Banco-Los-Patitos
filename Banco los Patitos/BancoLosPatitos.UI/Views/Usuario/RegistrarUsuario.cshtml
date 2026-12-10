@@ -4,7 +4,14 @@
     ViewBag.Title = "Registrar usuario";
 }
 
-<h2>Registrar usuario</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Registrar usuario</h2>
+        <p class="descripcion-pagina">Agregue una persona al comercio.</p>
+    </div>
+</div>
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
@@ -49,13 +56,17 @@
         @Html.TextBoxFor(model => model.CorreoElectronico, new { @class = "form-control", maxlength = "200", data_validar = "correo" })
     </div>
 
-    <button type="submit" class="btn btn-primary">Registrar</button>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Registrar</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "ListarUsuarios",
-        "Usuario",
-        new { idComercio = Model.IdComercio },
-        new { @class = "btn btn-secondary" }
-    )
+        @Html.ActionLink(
+            "Cancelar",
+            "ListarUsuarios",
+            "Usuario",
+            new { idComercio = Model.IdComercio },
+            new { @class = "btn btn-secondary" }
+        )
+    </div>
 }
+
+</div>

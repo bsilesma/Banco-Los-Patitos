@@ -231,6 +231,7 @@ namespace BancoLosPatitos.UI.Controllers
         {
             ViewBag.IdComercio = comercio == null ? 0 : comercio.IdComercio;
             ViewBag.NombreDelComercio = comercio == null ? string.Empty : comercio.Nombre;
+            ViewBag.ComercioActivo = comercio != null && comercio.Estado;
         }
     }
 }

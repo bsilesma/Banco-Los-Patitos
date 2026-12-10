@@ -92,6 +92,7 @@
     <Compile Include="ModelosParaUI\ConfiguracionDto.cs" />
     <Compile Include="ModelosParaUI\EventoBitacoraDto.cs" />
     <Compile Include="ModelosParaUI\EventoRegistradoDto.cs" />
+    <Compile Include="ModelosParaUI\FiltroDeEventosDto.cs" />
     <Compile Include="ModelosParaUI\InicioDeSesionDto.cs" />
     <Compile Include="ModelosParaUI\PaginaDeEventosDto.cs" />
     <Compile Include="ModelosParaUI\RegistroDeCuentaDto.cs" />

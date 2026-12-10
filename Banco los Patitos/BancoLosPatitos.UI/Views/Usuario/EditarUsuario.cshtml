@@ -4,7 +4,14 @@
     ViewBag.Title = "Editar usuario";
 }
 
-<h2>Editar usuario</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Editar usuario</h2>
+        <p class="descripcion-pagina">Actualice los datos del usuario.</p>
+    </div>
+</div>
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
@@ -55,13 +62,17 @@
         @Html.LabelFor(model => model.Estado, "Activo", new { @class = "form-check-label" })
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "ListarUsuarios",
-        "Usuario",
-        new { idComercio = Model.IdComercio },
-        new { @class = "btn btn-secondary" }
-    )
+        @Html.ActionLink(
+            "Cancelar",
+            "ListarUsuarios",
+            "Usuario",
+            new { idComercio = Model.IdComercio },
+            new { @class = "btn btn-secondary" }
+        )
+    </div>
 }
+
+</div>

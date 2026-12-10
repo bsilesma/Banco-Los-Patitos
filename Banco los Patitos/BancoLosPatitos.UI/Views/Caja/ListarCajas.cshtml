@@ -5,7 +5,35 @@
     ViewBag.Title = "Cajas";
 }
 
-<h2>Cajas</h2>
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Cajas</h2>
+        <p class="descripcion-pagina">Puntos de cobro del comercio y su teléfono SINPE.</p>
+    </div>
+    <div class="acciones-pagina">
+        @if ((bool)ViewBag.ComercioActivo)
+        {
+            @Html.ActionLink(
+                "Registrar caja",
+                "RegistrarCaja",
+                "Caja",
+                new { idComercio = ViewBag.IdComercio },
+                new { @class = "btn btn-primary btn-sm" }
+            )
+        }
+
+        @if (User.IsInRole(RolesDelSistema.Administrador))
+        {
+            @Html.ActionLink(
+                "Volver a comercios",
+                "ListarComercios",
+                "Comercio",
+                null,
+                new { @class = "btn btn-secondary btn-sm" }
+            )
+        }
+    </div>
+</div>
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
@@ -23,29 +51,8 @@
     </div>
 }
 
-<div class="mb-3">
-    @Html.ActionLink(
-        "Registrar caja",
-        "RegistrarCaja",
-        "Caja",
-        new { idComercio = ViewBag.IdComercio },
-        new { @class = "btn btn-primary btn-sm" }
-    )
-
-    @if (User.IsInRole(RolesDelSistema.Administrador))
-    {
-        @Html.ActionLink(
-            "Volver a comercios",
-            "ListarComercios",
-            "Comercio",
-            null,
-            new { @class = "btn btn-secondary btn-sm" }
-        )
-    }
-</div>
-
 <div class="table-responsive">
-    <table class="table table-striped table-bordered align-middle">
+    <table class="table table-hover align-middle">
         <thead>
             <tr>
                 <th>Nombre</th>
@@ -60,14 +67,20 @@
             @if (Model.Count == 0)
             {
                 <tr>
-                    <td colspan="6" class="text-center">Este comercio no tiene cajas registradas.</td>
+                    <td colspan="6" class="estado-vacio">
+                        <p>Este comercio no tiene cajas registradas.</p>
+                        @if ((bool)ViewBag.ComercioActivo)
+                        {
+                            @Html.ActionLink("Registrar caja", "RegistrarCaja", "Caja", new { idComercio = ViewBag.IdComercio }, new { @class = "btn btn-primary btn-sm" })
+                        }
+                    </td>
                 </tr>
             }
 
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.Nombre</td>
+                    <td><strong>@item.Nombre</strong></td>
                     <td>@item.DescripcionCorta</td>
                     <td>@item.TelefonoSINPE</td>
                     <td>@item.FechaDeRegistro.ToString("dd/MM/yyyy hh:mm tt")</td>

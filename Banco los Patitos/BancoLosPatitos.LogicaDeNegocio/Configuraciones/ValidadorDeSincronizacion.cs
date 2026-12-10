@@ -15,9 +15,20 @@ namespace BancoLosPatitos.LogicaDeNegocio.Configuraciones
         // Revisa que el comercio esté activo y que su configuración permita sincronizar desde el origen indicado.
         public static void Validar(BancoLosPatitosContext contexto, Comercio comercio, OrigenDeSincronizacion origen)
         {
+            string motivo = ObtenerMotivoDeRechazo(contexto, comercio, origen);
+
+            if (motivo != null)
+            {
+                throw new ReglaDeNegocioException(motivo);
+            }
+        }
+
+        // Devuelve null cuando el comercio sí puede sincronizar.
+        public static string ObtenerMotivoDeRechazo(BancoLosPatitosContext contexto, Comercio comercio, OrigenDeSincronizacion origen)
+        {
             if (!comercio.Estado)
             {
-                throw new ReglaDeNegocioException("El comercio " + comercio.Nombre + " está inactivo y no puede sincronizar SINPE.");
+                return "El comercio " + comercio.Nombre + " está inactivo y no puede sincronizar SINPE.";
             }
 
             var configuracion = contexto.Configuraciones
@@ -25,25 +36,25 @@ namespace BancoLosPatitos.LogicaDeNegocio.Configuraciones
 
             if (configuracion == null)
             {
-                throw new ReglaDeNegocioException("El comercio " + comercio.Nombre + " no tiene una configuración registrada y no puede sincronizar SINPE.");
+                return "El comercio " + comercio.Nombre + " no tiene una configuración registrada y no puede sincronizar SINPE.";
             }
 
             if (!configuracion.Estado)
             {
-                throw new ReglaDeNegocioException("La configuración del comercio " + comercio.Nombre + " está inactiva y no puede sincronizar SINPE.");
+                return "La configuración del comercio " + comercio.Nombre + " está inactiva y no puede sincronizar SINPE.";
             }
 
             if (PermiteOrigen(configuracion.TipoConfiguracion, origen))
             {
-                return;
+                return null;
             }
 
             if (origen == OrigenDeSincronizacion.Plataforma)
             {
-                throw new ReglaDeNegocioException("La configuración del comercio " + comercio.Nombre + " es Externa; sus SINPE se sincronizan por medio del API.");
+                return "La configuración del comercio " + comercio.Nombre + " es Externa; sus SINPE se sincronizan por medio del API.";
             }
 
-            throw new ReglaDeNegocioException("La configuración del comercio " + comercio.Nombre + " es Plataforma; sus SINPE se sincronizan desde la aplicación web.");
+            return "La configuración del comercio " + comercio.Nombre + " es Plataforma; sus SINPE se sincronizan desde la aplicación web.";
         }
 
         private static bool PermiteOrigen(int tipoConfiguracion, OrigenDeSincronizacion origen)

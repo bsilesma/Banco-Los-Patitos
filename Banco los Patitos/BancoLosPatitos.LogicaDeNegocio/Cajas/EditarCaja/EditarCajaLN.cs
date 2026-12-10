@@ -32,6 +32,13 @@ namespace BancoLosPatitos.LogicaDeNegocio.Cajas.EditarCaja
                         throw new ReglaDeNegocioException("La caja que intenta editar no existe.");
                     }
 
+                    // Una caja solo se puede activar si su comercio está activo.
+                    if (caja.Estado && !existente.Estado
+                        && !contexto.Comercios.Any(x => x.IdComercio == existente.IdComercio && x.Estado))
+                    {
+                        throw new ReglaDeNegocioException("No se puede activar una caja de un comercio inactivo.");
+                    }
+
                     // El comercio sale de la base de datos: una caja no cambia de comercio al editarse.
                     bool nombreRepetido = contexto.Cajas
                         .Any(x => x.IdComercio == existente.IdComercio

@@ -3,7 +3,7 @@
     ViewBag.Title = "Inicio";
 }
 
-<main>
+<div>
     <section class="row" aria-labelledby="title">
         <h1 id="title">Banco Los Patitos</h1>
         <p class="lead">SINPE Empresarial: la plataforma para que su comercio confirme, caja por caja, cada pago recibido por SINPE Móvil.</p>
@@ -11,21 +11,69 @@
 
     @if (User.IsInRole(RolesDelSistema.Administrador))
     {
-        <div class="row">
-            <section class="col-md-4" aria-labelledby="comerciosTitle">
-                <h2 id="comerciosTitle">Comercios</h2>
-                <p>Afilie su comercio y administre las cajas que reciben pagos, cada una con su propio teléfono SINPE.</p>
-                <p>@Html.ActionLink("Ver comercios", "ListarComercios", "Comercio", null, new { @class = "btn btn-outline-primary" })</p>
+        <div class="row g-3">
+            <section class="col-md-6 col-lg-4" aria-labelledby="comerciosTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="comerciosTitle" class="h4 card-title">Comercios</h2>
+                        <p class="card-text">Afilie comercios, consulte sus datos y manténgalos actualizados.</p>
+                        <div class="mt-auto">@Html.ActionLink("Ver comercios", "ListarComercios", "Comercio", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
             </section>
-            <section class="col-md-4" aria-labelledby="sinpeTitle">
-                <h2 id="sinpeTitle">SINPE</h2>
-                <p>Registre pagos electrónicos hacia las cajas activas y consulte los SINPE que recibió cada una.</p>
-                <p>@Html.ActionLink("Registrar SINPE", "RegistrarSinpe", "Sinpe", null, new { @class = "btn btn-outline-primary" })</p>
+            <section class="col-md-6 col-lg-4" aria-labelledby="cajasTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="cajasTitle" class="h4 card-title">Cajas</h2>
+                        <p class="card-text">Elija un comercio para administrar las cajas que reciben sus pagos.</p>
+                        <div class="mt-auto">@Html.ActionLink("Elegir comercio", "ListarComercios", "Comercio", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
             </section>
-            <section class="col-md-4" aria-labelledby="bitacoraTitle">
-                <h2 id="bitacoraTitle">Bitácora</h2>
-                <p>Cada registro, edición y error queda guardado con la fecha y los datos antes y después del cambio.</p>
-                <p>@Html.ActionLink("Ver bitácora", "ListarEventos", "Bitacora", null, new { @class = "btn btn-outline-primary" })</p>
+            <section class="col-md-6 col-lg-4" aria-labelledby="usuariosTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="usuariosTitle" class="h4 card-title">Usuarios</h2>
+                        <p class="card-text">Elija un comercio para registrar y editar a sus usuarios.</p>
+                        <div class="mt-auto">@Html.ActionLink("Elegir comercio", "ListarComercios", "Comercio", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-md-6 col-lg-4" aria-labelledby="configuracionesTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="configuracionesTitle" class="h4 card-title">Configuraciones</h2>
+                        <p class="card-text">Defina el tipo de configuración y la comisión de cada comercio.</p>
+                        <div class="mt-auto">@Html.ActionLink("Ver configuraciones", "ListarConfiguraciones", "Configuracion", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-md-6 col-lg-4" aria-labelledby="sinpeTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="sinpeTitle" class="h4 card-title">SINPE</h2>
+                        <p class="card-text">Registre pagos electrónicos hacia las cajas activas.</p>
+                        <div class="mt-auto">@Html.ActionLink("Registrar SINPE", "RegistrarSinpe", "Sinpe", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-md-6 col-lg-4" aria-labelledby="reportesTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="reportesTitle" class="h4 card-title">Reportes</h2>
+                        <p class="card-text">Genere y consulte los reportes mensuales de recaudación y comisiones.</p>
+                        <div class="mt-auto">@Html.ActionLink("Ver reportes", "ListarReportes", "Reporte", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-md-6 col-lg-4" aria-labelledby="bitacoraTitle">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 id="bitacoraTitle" class="h4 card-title">Bitácora</h2>
+                        <p class="card-text">Revise los registros, ediciones y errores con su fecha y sus datos.</p>
+                        <div class="mt-auto">@Html.ActionLink("Ver bitácora", "ListarEventos", "Bitacora", null, new { @class = "btn btn-outline-primary" })</div>
+                    </div>
+                </div>
             </section>
         </div>
     }
@@ -39,4 +87,4 @@
             </section>
         </div>
     }
-</main>
+</div>

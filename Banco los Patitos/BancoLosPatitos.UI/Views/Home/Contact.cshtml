@@ -1,21 +1,39 @@
 ﻿@{
     ViewBag.Title = "Contacto";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        Banco Los Patitos, oficinas centrales<br />
-        San José, Costa Rica<br />
-        <abbr title="Teléfono">Tel.:</abbr>
-        2000-0000
-    </address>
+<div>
+    <h1 id="title">@ViewBag.Title</h1>
+    <p class="lead">@ViewBag.Message</p>
 
-    <address>
-        <strong>Soporte:</strong> <a href="mailto:soporte@bancolospatitos.com">soporte@bancolospatitos.com</a><br />
-        <strong>Afiliaciones:</strong> <a href="mailto:afiliaciones@bancolospatitos.com">afiliaciones@bancolospatitos.com</a>
-    </address>
-
-    <p>Horario de atención: lunes a viernes, de 8:00 a. m. a 5:00 p. m.</p>
-</main>
+    <div class="row g-3">
+        <section class="col-md-4" aria-labelledby="oficinaTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="oficinaTitle" class="h5 card-title">Oficinas centrales</h2>
+                    <address class="mb-0">
+                        San José, Costa Rica<br />
+                        <abbr title="Teléfono">Tel.:</abbr> 2000-0000
+                    </address>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-4" aria-labelledby="correoTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="correoTitle" class="h5 card-title">Correo electrónico</h2>
+                    <p class="card-text mb-1"><strong>Soporte:</strong><br /><a href="mailto:soporte@bancolospatitos.com">soporte@bancolospatitos.com</a></p>
+                    <p class="card-text"><strong>Afiliaciones:</strong><br /><a href="mailto:afiliaciones@bancolospatitos.com">afiliaciones@bancolospatitos.com</a></p>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-4" aria-labelledby="horarioTitle">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="horarioTitle" class="h5 card-title">Horario de atención</h2>
+                    <p class="card-text">Lunes a viernes, de 8:00 a. m. a 5:00 p. m.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

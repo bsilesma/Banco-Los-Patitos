@@ -4,7 +4,14 @@
     ViewBag.Title = "Editar configuración";
 }
 
-<h2>Editar configuración</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Editar configuración</h2>
+        <p class="descripcion-pagina">Cambie el tipo, la comisión o el estado.</p>
+    </div>
+</div>
 
 @if (ViewBag.Error != null)
 {
@@ -51,13 +58,17 @@
         @Html.LabelFor(model => model.Estado, "Activo", new { @class = "form-check-label" })
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "ListarConfiguraciones",
-        "Configuracion",
-        null,
-        new { @class = "btn btn-secondary" }
-    )
+        @Html.ActionLink(
+            "Cancelar",
+            "ListarConfiguraciones",
+            "Configuracion",
+            null,
+            new { @class = "btn btn-secondary" }
+        )
+    </div>
 }
+
+</div>

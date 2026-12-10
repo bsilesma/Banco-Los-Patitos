@@ -4,7 +4,29 @@
     ViewBag.Title = "Configuraciones de comercio";
 }
 
-<h2>Configuraciones de comercio</h2>
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Configuraciones de comercio</h2>
+        <p class="descripcion-pagina">Tipo de configuración y comisión de cada comercio.</p>
+    </div>
+    <div class="acciones-pagina">
+        @Html.ActionLink(
+            "Registrar configuración",
+            "RegistrarConfiguracion",
+            "Configuracion",
+            null,
+            new { @class = "btn btn-primary btn-sm" }
+        )
+
+        @Html.ActionLink(
+            "Volver a comercios",
+            "ListarComercios",
+            "Comercio",
+            null,
+            new { @class = "btn btn-secondary btn-sm" }
+        )
+    </div>
+</div>
 
 @if (ViewBag.Mensaje != null)
 {
@@ -20,31 +42,13 @@
     </div>
 }
 
-<div class="mb-3">
-    @Html.ActionLink(
-        "Registrar configuración",
-        "RegistrarConfiguracion",
-        "Configuracion",
-        null,
-        new { @class = "btn btn-primary btn-sm" }
-    )
-
-    @Html.ActionLink(
-        "Volver a comercios",
-        "ListarComercios",
-        "Comercio",
-        null,
-        new { @class = "btn btn-secondary btn-sm" }
-    )
-</div>
-
 <div class="table-responsive">
-    <table class="table table-striped table-bordered align-middle">
+    <table class="table table-hover align-middle">
         <thead>
             <tr>
                 <th>Nombre del comercio</th>
                 <th>Tipo de configuración</th>
-                <th>Comisión</th>
+                <th class="text-end">Comisión</th>
                 <th>Fecha de registro</th>
                 <th>Fecha de modificación</th>
                 <th>Estado</th>
@@ -55,16 +59,19 @@
             @if (Model.Count == 0)
             {
                 <tr>
-                    <td colspan="7" class="text-center">No hay configuraciones registradas.</td>
+                    <td colspan="7" class="estado-vacio">
+                        <p>No hay configuraciones registradas.</p>
+                        @Html.ActionLink("Registrar configuración", "RegistrarConfiguracion", "Configuracion", null, new { @class = "btn btn-primary btn-sm" })
+                    </td>
                 </tr>
             }
 
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.NombreDelComercio</td>
+                    <td><strong>@item.NombreDelComercio</strong></td>
                     <td>@item.TipoConfiguracionTexto</td>
-                    <td>@item.Comision %</td>
+                    <td class="text-end">@item.Comision %</td>
                     <td>@item.FechaDeRegistro.ToString("dd/MM/yyyy hh:mm tt")</td>
                     <td>
                         @if (item.FechaDeModificacion.HasValue)

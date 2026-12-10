@@ -1,0 +1,48 @@
+﻿@model BancoLosPatitos.Abstracciones.ModelosParaUI.ComercioDto
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row g-3 mb-0 lista-detalle">
+            <div class="col-sm-6">
+                <dt>Nombre</dt>
+                <dd>@Model.Nombre</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Estado</dt>
+                <dd>@Model.EstadoTexto</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Identificación</dt>
+                <dd>@Model.Identificacion</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Tipo de identificación</dt>
+                <dd>@Model.TipoIdentificacionTexto</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Tipo de comercio</dt>
+                <dd>@Model.TipoDeComercioTexto</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Teléfono</dt>
+                <dd>@Model.Telefono</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Correo electrónico</dt>
+                <dd>@Model.CorreoElectronico</dd>
+            </div>
+            <div class="col-12">
+                <dt>Dirección</dt>
+                <dd>@Model.Direccion</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Fecha de registro</dt>
+                <dd>@Model.FechaDeRegistro.ToString("dd/MM/yyyy hh:mm tt")</dd>
+            </div>
+            <div class="col-sm-6">
+                <dt>Fecha de modificación</dt>
+                <dd>@(Model.FechaDeModificacion.HasValue ? Model.FechaDeModificacion.Value.ToString("dd/MM/yyyy hh:mm tt") : "Sin modificaciones")</dd>
+            </div>
+        </dl>
+    </div>
+</div>

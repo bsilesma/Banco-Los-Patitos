@@ -80,6 +80,28 @@ namespace BancoLosPatitos.UI.Controllers
         }
 
         [HttpGet]
+        public ActionResult DetalleParcial(int id)
+        {
+            try
+            {
+                ComercioDto comercio = _obtenerComercio.BuscarPorId(id);
+
+                if (comercio == null)
+                {
+                    return HttpNotFound();
+                }
+
+                return PartialView("_DetallesComercio", comercio);
+            }
+            catch (Exception ex)
+            {
+                RegistrarError(ex);
+
+                return new HttpStatusCodeResult(500);
+            }
+        }
+
+        [HttpGet]
         public ActionResult RegistrarComercio()
         {
             return View();

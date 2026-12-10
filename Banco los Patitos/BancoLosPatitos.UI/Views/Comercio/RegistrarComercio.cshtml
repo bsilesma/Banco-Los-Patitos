@@ -4,7 +4,14 @@
     ViewBag.Title = "Registrar comercio";
 }
 
-<h2>Registrar comercio</h2>
+<div class="pagina-formulario">
+
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Registrar comercio</h2>
+        <p class="descripcion-pagina">Complete los datos para afiliar un comercio.</p>
+    </div>
+</div>
 
 @if (ViewBag.Error != null)
 {
@@ -75,13 +82,17 @@
         @Html.TextAreaFor(model => model.Direccion, new { @class = "form-control", maxlength = "500", rows = "3", data_validar = "texto" })
     </div>
 
-    <button type="submit" class="btn btn-primary">Registrar</button>
+    <div class="acciones-formulario">
+        <button type="submit" class="btn btn-primary">Registrar</button>
 
-    @Html.ActionLink(
-        "Volver",
-        "ListarComercios",
-        "Comercio",
-        null,
-        new { @class = "btn btn-secondary" }
-    )
+        @Html.ActionLink(
+            "Cancelar",
+            "ListarComercios",
+            "Comercio",
+            null,
+            new { @class = "btn btn-secondary" }
+        )
+    </div>
 }
+
+</div>

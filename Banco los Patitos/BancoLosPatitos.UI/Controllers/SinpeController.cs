@@ -59,6 +59,7 @@ namespace BancoLosPatitos.UI.Controllers
                 }
 
                 CargarCaja(caja);
+                ViewBag.PuedeSincronizar = _sincronizarSinpe.PuedeSincronizar(caja.IdCaja, OrigenDeSincronizacion.Plataforma);
                 List<SinpeDto> laListaDeSinpe = _listarSinpePorCaja.ObtenerPorTelefono(caja.TelefonoSINPE);
 
                 return View(laListaDeSinpe);

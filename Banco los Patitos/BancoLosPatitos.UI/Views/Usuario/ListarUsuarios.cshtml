@@ -4,7 +4,29 @@
     ViewBag.Title = "Usuarios";
 }
 
-<h2>Usuarios</h2>
+<div class="encabezado-pagina">
+    <div>
+        <h2 class="titulo-pagina">Usuarios</h2>
+        <p class="descripcion-pagina">Personas autorizadas del comercio.</p>
+    </div>
+    <div class="acciones-pagina">
+        @Html.ActionLink(
+            "Registrar usuario",
+            "RegistrarUsuario",
+            "Usuario",
+            new { idComercio = ViewBag.IdComercio },
+            new { @class = "btn btn-primary btn-sm" }
+        )
+
+        @Html.ActionLink(
+            "Volver a comercios",
+            "ListarComercios",
+            "Comercio",
+            null,
+            new { @class = "btn btn-secondary btn-sm" }
+        )
+    </div>
+</div>
 
 <p><strong>Comercio:</strong> @ViewBag.NombreDelComercio</p>
 
@@ -22,26 +44,8 @@
     </div>
 }
 
-<div class="mb-3">
-    @Html.ActionLink(
-        "Registrar usuario",
-        "RegistrarUsuario",
-        "Usuario",
-        new { idComercio = ViewBag.IdComercio },
-        new { @class = "btn btn-primary btn-sm" }
-    )
-
-    @Html.ActionLink(
-        "Volver a comercios",
-        "ListarComercios",
-        "Comercio",
-        null,
-        new { @class = "btn btn-secondary btn-sm" }
-    )
-</div>
-
 <div class="table-responsive">
-    <table class="table table-striped table-bordered align-middle">
+    <table class="table table-hover align-middle">
         <thead>
             <tr>
                 <th>Nombres</th>
@@ -59,14 +63,17 @@
             @if (Model.Count == 0)
             {
                 <tr>
-                    <td colspan="9" class="text-center">No hay usuarios registrados para este comercio.</td>
+                    <td colspan="9" class="estado-vacio">
+                        <p>No hay usuarios registrados para este comercio.</p>
+                        @Html.ActionLink("Registrar usuario", "RegistrarUsuario", "Usuario", new { idComercio = ViewBag.IdComercio }, new { @class = "btn btn-primary btn-sm" })
+                    </td>
                 </tr>
             }
 
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.Nombres</td>
+                    <td><strong>@item.Nombres</strong></td>
                     <td>@item.PrimerApellido</td>
                     <td>@item.SegundoApellido</td>
                     <td>@item.Identificacion</td>
